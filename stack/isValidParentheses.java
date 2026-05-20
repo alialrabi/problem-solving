@@ -3,9 +3,8 @@ import java.util.*;
 
 public class isValidParentheses {
 
-    public static boolean isValid(String s) {
-        
-        Stack<Character> deque = new Stack<>();
+      public static boolean isValid(String s) {
+        Deque<Character> deque = new ArrayDeque<>();
         for (char c : s.toCharArray()) { // {[()]}
             if (c == '{' || c == '[' || c == '(') {
                 deque.push(c);
@@ -14,15 +13,9 @@ public class isValidParentheses {
                     return false;
                 }
                 char top = deque.pop();
-                if (top == '{' && c != '}') {
-                    return false;
-                }
-
-                if (top== '[' && c != ']') {
-                    return false;
-                }
-
-                if (top == '(' && c != ')') {
+                if ((top == '{' && c != '}') ||
+                    (top == '[' && c != ']') ||
+                    (top == '(' && c != ')')) {
                     return false;
                 }
             }
