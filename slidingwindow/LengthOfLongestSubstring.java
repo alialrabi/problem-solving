@@ -18,7 +18,7 @@ class LengthOfLongestSubstring {
         {
             Character c=s.charAt(right);
             if(map.containsKey(c)){
-                left=Math.max(left,map.get(c)+1);
+                left=Math.max(left,map.get(c)+1);  //get last index of c
             }
             map.put(c,right);
             max=Math.max(max,right-left+1);
