@@ -1,3 +1,5 @@
+package slidingwindow;
+
 class NumSubarrayProductLessThanK{
 
   public int getSubArray(int[] nums, int k) {
@@ -23,7 +25,7 @@ class NumSubarrayProductLessThanK{
 
 
     public static void main(String[] args) {
-        System.out.println(getSubArray(new int[]{1, 2, 3}, 0));
+        System.out.println(new NumSubarrayProductLessThanK().getSubArray(new int[]{1, 2, 3}, 0));
     }
 
 }

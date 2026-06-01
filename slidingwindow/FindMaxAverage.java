@@ -1,3 +1,5 @@
+package slidingwindow;
+
 class FindMaxAverage {
       public static double find(int[] nums, int k) {
 
@@ -10,7 +12,7 @@ class FindMaxAverage {
         }
 
         max=sum;
-        
+
         for(int i=k;i<n;i++){
             sum += nums[i]-nums[i-k];
             max=Math.max(max,sum);
@@ -20,6 +22,6 @@ class FindMaxAverage {
     }
 
     public static void main(String[] args) {
-        System.out.println(findMaxAverage(new int[]{1,12,-5,-6,50,3}, 4));
+        System.out.println(new FindMaxAverage().find(new int[]{1,12,-5,-6,50,3}, 4));
     }
 }

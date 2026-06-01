@@ -1,3 +1,5 @@
+package arrays;
+
 import java.util.Arrays;
 
 class FindDuplicate {
@@ -21,5 +23,5 @@ class FindDuplicate {
         FindDuplicate findDuplicate = new FindDuplicate();
         findDuplicate.find(new int[]{1,2,3,2,4});
     }
-   
+
 }

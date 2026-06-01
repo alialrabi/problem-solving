@@ -1,3 +1,5 @@
+package twopointers;
+
 public class PalindromicSubCount {
 
     public  int countPalindromic(String s){    //abba

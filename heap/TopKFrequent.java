@@ -1,10 +1,12 @@
+package heap;
+
 import java.util.PriorityQueue;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Queue;
 
 class TopKFrequent {
-  
+
     public int[] getTop(int[] nums, int k) {
         if(nums==null || nums.length==0){
                     return null;
@@ -24,7 +26,7 @@ class TopKFrequent {
                         queue.poll();
                     }
                 }
-      
+
                 int[] result=new int[k];
                 for(int i=0;i<k;i++){
                     result[i]=queue.poll()[0];
@@ -35,9 +37,9 @@ class TopKFrequent {
 
    public static void main(String[] args) {
         int[] arr = {1,1,1,2,2,3};
-        for(int num: getTop(arr,2)){
+        for(int num: new TopKFrequent().getTop(arr,2)){
             System.out.println(num);
         }
     }
-  
+
 }

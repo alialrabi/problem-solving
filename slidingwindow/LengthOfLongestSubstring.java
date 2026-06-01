@@ -1,10 +1,12 @@
+package slidingwindow;
+
 import java.util.HashMap;
 import java.util.Map;
 
 class LengthOfLongestSubstring {
 
    public  int getLength(String s) {
-       
+
         if(s == null || s.length() == 0){
             return 0;
         }
@@ -23,11 +25,11 @@ class LengthOfLongestSubstring {
             map.put(c,right);
             max=Math.max(max,right-left+1);
         }
-          return max;        
+          return max;
     }
 
     public static void main(String[] args) {
-        System.out.println(lengthOfLongestSubstring("alia"));
+        System.out.println(new LengthOfLongestSubstring().getLength("alia"));
     }
 }
 

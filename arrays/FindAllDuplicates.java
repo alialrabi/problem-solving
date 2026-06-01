@@ -1,9 +1,11 @@
+package arrays;
+
 import java.util.*;
 
 class FindAllDuplicates {
-  
+
      public List<Integer> find(int[] nums) {
-        
+
        List<Integer> list=new ArrayList<>();
 
         if(nums==null || nums.length==0){
@@ -22,10 +24,10 @@ class FindAllDuplicates {
 
         return list;
     }
-  
+
     public static void main(String[] args) {
         FindAllDuplicates findAllDuplicates = new FindAllDuplicates();
         System.out.println(findAllDuplicates.find(new int[]{4,7,3,2,1,2,8,3}));
     }
-  
+
 }

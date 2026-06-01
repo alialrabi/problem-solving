@@ -1,10 +1,12 @@
+package slidingwindow;
+
 class MinSubArrayLen {
-  
+
 public static int min(int target, int[] nums) {
         if(nums==null|| nums.length==0){
             return 0;
         }
-     
+
         int n=nums.length;
         int left=0;
         int sum=0;
@@ -22,6 +24,6 @@ public static int min(int target, int[] nums) {
     }
 
     public static void main(String[] args) {
-        System.out.println(min(new int[]{2,3,1,2,4,3},7));
+        System.out.println(new MinSubArrayLen().min(7, new int[]{2,3,1,2,4,3}));
     }
 }

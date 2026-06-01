@@ -1,3 +1,5 @@
+package arrays;
+
 class MajorityElement {
     public static int majority(int[] nums) {
         if(nums==null || nums.length==0){
