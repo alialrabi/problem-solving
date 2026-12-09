@@ -1,0 +1,43 @@
+
+import java.util.ArrayDeque;
+
+public class SimpleRateLimiter {
+
+    int limit;
+    int window = 60;
+    ArrayDeque<Integer> deque=new ArrayDeque<>();
+
+    SimpleRateLimiter(int limit){
+        this.limit=limit;
+    }
+
+    public boolean allow(int timeStamp) {
+        while (!deque.isEmpty()
+                && timeStamp-deque.getFirst()>window){
+            deque.poll();
+        }
+
+        if (deque.size()>=limit){
+            return false;
+        }
+        deque.offer(timeStamp);
+
+        return true;
+    }
+
+
+    public static void main(String[] args) {
+        SimpleRateLimiter appp=new SimpleRateLimiter(3);
+        System.out.println(appp.allow(10));
+        System.out.println(appp.allow(30));
+        System.out.println(appp.allow(45));
+        System.out.println(appp.allow(60));
+        System.out.println(appp.allow(75));
+        System.out.println(appp.allow(90));
+        System.out.println(appp.allow(160));
+        System.out.println(appp.allow(200));
+        System.out.println(appp.allow(290));
+
+    }
+
+}
