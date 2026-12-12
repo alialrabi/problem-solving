@@ -42,8 +42,10 @@ public class FreqOfCharacter {
             return new HashMap<>();
         }
        return   s.chars()
-                 .mapToObj(x->(char)x)
-                .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+                .mapToObj(x->(char)x)
+                .collect(Collectors.groupingBy(Function.identity(),
+                        LinkedHashMap::new
+                        ,Collectors.counting()));
     }
 
 
