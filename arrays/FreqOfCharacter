@@ -1,0 +1,34 @@
+
+import java.util.*;
+
+public class FreqOfCharacter {
+
+    Map<Character, Integer> freq(String s){
+        if (s==null || s.isBlank()){
+         return new HashMap<>();
+        }
+
+        Map<Character, Integer> map=new HashMap<>();
+        int[] bytes=new int[256];
+        char[] arr=s.toCharArray();
+        for (int i = 0; i < arr.length; i++) {
+            bytes[arr[i]]++;
+        }
+
+        for (int i = 0; i < bytes.length; i++) {
+            if (bytes[i]>0){
+                map.put((char)i,bytes[i]);
+            }
+        }
+
+        return map;
+    }
+
+
+
+    public static void main(String args[]){
+        FreqOfCharacter app=new FreqOfCharacter();
+        System.out.println(app.freq(""));
+        System.out.println(app.freq("alia"));
+    }
+}
