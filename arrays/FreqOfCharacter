@@ -24,11 +24,25 @@ public class FreqOfCharacter {
         return map;
     }
 
+    Map<Character, Integer> freqByMerge(String s) {
+        if (s == null || s.isBlank()) {
+            return new HashMap<>();
+        }
+        Map<Character, Integer> map = new HashMap<>();
+        char[] arr=s.toCharArray();
+        for (Character c: arr){
+            map.merge(c,1,Integer::sum);
+        }
+
+     return map;
+    }
+
 
 
     public static void main(String args[]){
         FreqOfCharacter app=new FreqOfCharacter();
         System.out.println(app.freq(""));
         System.out.println(app.freq("alia"));
+        System.out.println(app.freqByMerge("mazenaliali"));
     }
 }
